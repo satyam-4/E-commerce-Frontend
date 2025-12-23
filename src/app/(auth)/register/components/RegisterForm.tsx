@@ -20,57 +20,57 @@ export default function RegisterForm() {
     }
 
     return (
-        <form 
+        <div className="px-8 py-5 w-1/4 border rounded-md border-zinc-400  bg-white space-y-5">
+            <form 
             onSubmit={handleSubmit}
-            className="px-8 py-5 w-1/4 border rounded-md border-zinc-400 flex flex-col justify-center items-start gap-5 bg-white"
-        >
-            <h1 className="mb-5 text-3xl font-semibold tracking-wide">Hello,</h1>
-            <input 
+            className="h-full flex flex-col justify-center items-start gap-5"
+            >
+                <h1 className="mb-5 text-3xl font-semibold tracking-wide">Hello,</h1>
+                <input 
                 type="text" 
                 placeholder="Full name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 className="border border-zinc-400 p-2 w-full"
-            />
-            <input 
+                />
+                <input 
                 type="email" 
                 placeholder="Email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="border border-zinc-400 p-2 w-full"
-            />
-            <input 
+                />
+                <input 
                 type="password" 
                 placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="border border-zinc-400 p-2 w-full"
-            />
-            <input 
+                />
+                <input 
                 type="tel" 
                 placeholder="Phone"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 className="border border-zinc-400 p-2 w-full"
-            />
-            <input 
+                />
+                <input 
                 type="textarea" 
                 placeholder="Address"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 className="border border-zinc-400 p-2 w-full"
-            />
-            <div className="w-full flex items-center justify-end">
+                />
                 <button 
-                    className="bg-black text-white rounded-md font-semibold px-4 py-2 cursor-pointer"
-                    type="submit"
+                className="w-full bg-black text-white rounded-md font-semibold px-4 py-2 cursor-pointer"
+                type="submit"
                 >
                     Create Account
                 </button>
-            </div>
-            <p className="mt-5 mx-auto text-sm">
+            </form>
+            <p className="mt-5 text-center mx-auto text-sm">
                 {"Already have an Account?"} <Link href={"/login"}><strong>Login.</strong></Link> 
             </p>
-        </form>
+        </div>
     )
 }

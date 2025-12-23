@@ -1,7 +1,7 @@
 "use client";
  
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import axios from "axios";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "sonner";
@@ -54,30 +54,27 @@ export default function RegisterForm() {
     }
 
     return (
-        <form 
-            onSubmit={handleSubmit}
-            className="px-8 py-5 w-1/4 border rounded-md border-zinc-400 flex flex-col justify-center items-start gap-5 bg-white"
-        >
-            <h1 className="mb-5 text-3xl font-semibold tracking-wide">Welcome Back,</h1>
-            <input 
+        <div className="px-8 py-5 w-1/4 border rounded-md border-zinc-400  bg-white space-y-5">
+            <form className="w-full h-full flex flex-col justify-center items-start gap-5" onSubmit={handleSubmit}>
+                <h1 className="mb-5 text-3xl font-semibold tracking-wide">Welcome Back,</h1>
+                <input 
                 type="email" 
                 placeholder="Email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="border border-zinc-400 p-2 w-full"
-            />
-            <input 
+                />
+                <input 
                 type="password" 
                 placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="border border-zinc-400 p-2 w-full"
-            />
-            <div className="w-full flex items-center justify-end">
+                />
                 <button 
                 type="submit"
                 disabled={isLoading}
-                className="w-20 h-10 flex items-center justify-center bg-black text-white rounded-md font-semibold cursor-pointer"
+                className="w-full h-10 flex items-center justify-center bg-black text-white rounded-md font-semibold cursor-pointer"
                 >
                     {
                         isLoading
@@ -85,14 +82,30 @@ export default function RegisterForm() {
                             <Spinner />
                         )
                         : (
-                            <p>Login</p>
+                            <p>Continue</p>
                         )
                     }
                 </button>
-            </div>
-            <p className="mt-5 mx-auto text-sm">
+            </form>
+            {/* <div className="w-full flex items-center gap-2">
+                <div className="flex-1/2 h-[1px] bg-neutral-400" />
+                <p className="text-neutral-500 text-lg">or</p>
+                <div className="flex-1/2 h-[1px] bg-neutral-400" />
+            </div> */}
+            {/* <div className="space-y-2">
+                <button className="w-full px-4 py-2 border border-gray-300 font-medium text-gray-700 bg-white hover:bg-gray-50 transition">
+                    Continue  with Google
+                </button>
+                <button className="w-full px-4 py-2 border border-gray-300 font-medium text-gray-700 bg-white hover:bg-gray-50 transition">
+                    Continue  with Facebook
+                </button>
+                <button className="w-full px-4 py-2 border border-gray-300 font-medium text-gray-700 bg-white hover:bg-gray-50 transition">
+                    Continue  with Apple
+                </button>
+            </div> */}
+            <p className="text-center mt-5 mx-auto text-sm">
                 {"Don't have an Account?"} <Link href={"/register"}><strong>Create new Account.</strong></Link> 
             </p>
-        </form>
+        </div>
     )
 }
